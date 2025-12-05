@@ -1,0 +1,52 @@
+# Node class for the linked list
+class Node:
+    def __init__(self, data):
+        self.data = data      # this will hold the dictionary
+        self.next = None      # pointer to next node
+
+# Linked List class
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def add(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = new_node
+
+    def display(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
+
+
+# --- Creating the linked list with dictionary items ---
+
+students = LinkedList()
+
+students.add({
+    "name": "John",
+    "adm_no": "A1001",
+    "grades": {"Unit1": 78, "Unit2": 85, "Unit3": 90}
+})
+
+students.add({
+    "name": "Mary",
+    "adm_no": "A1002",
+    "grades": {"Unit1": 88, "Unit2": 79, "Unit3": 92}
+})
+
+students.add({
+    "name": "Peter",
+    "adm_no": "A1003",
+    "grades": {"Unit1": 67, "Unit2": 73, "Unit3": 80}
+})
+
+# Displaying the linked list
+students.display()
